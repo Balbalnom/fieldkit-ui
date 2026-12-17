@@ -2,7 +2,20 @@
 
 Aluminum, pixels and one bright key. A shadcn/ui-compatible component registry inspired by pocket audio hardware: square corners, hairlines instead of shadows, a pixel display, and controls you can grab.
 
+**Live demo: [fieldkit-ui.vercel.app](https://fieldkit-ui.vercel.app)**
+
 Design source of truth: see [DESIGN.md](DESIGN.md).
+
+```bash
+npx shadcn add Balbalnom/fieldkit-ui/theme
+```
+
+| aluminum | black |
+| --- | --- |
+| ![Components page, aluminum theme](docs/screenshots/home-light.png) | ![Components page, black theme](docs/screenshots/home-dark.png) |
+| ![Hardware components: button, key, LED, knob, display](docs/screenshots/components-light.png) | ![Dashboard with stats and charts, black theme](docs/screenshots/dashboard-dark.png) |
+
+![Blog article set with the Prose component](docs/screenshots/blog-light.png)
 
 ## Components
 
@@ -53,7 +66,12 @@ npx shadcn add Balbalnom/fieldkit-ui/knob Balbalnom/fieldkit-ui/fader
 
 Pin a release with a tag: `npx shadcn add Balbalnom/fieldkit-ui/knob#v0.1.0`.
 
-Hosted alternative: deploy this app (for example to Vercel) and install from `https://<your-domain>/r/<item>.json`, or register a namespace once with `npx shadcn registry add @fieldkit=https://<your-domain>/r/{name}.json` and use `npx shadcn add @fieldkit/knob`.
+Or from the hosted registry, by URL (`npx shadcn add https://fieldkit-ui.vercel.app/r/knob.json`) or by name after registering it once:
+
+```bash
+npx shadcn registry add @fieldkit=https://fieldkit-ui.vercel.app/r/{name}.json
+npx shadcn add @fieldkit/theme @fieldkit/knob
+```
 
 Fonts are not shipped by the registry. Add Inter, JetBrains Mono and Departure Mono (see `app/layout.tsx`; Departure Mono is in `app/fonts/` under the SIL OFL) and expose them as `--font-inter`, `--font-jetbrains` and `--font-departure`.
 
@@ -70,3 +88,7 @@ hooks/                   use-reduced-motion (shipped with reel)
 registry.json            shadcn registry manifest
 DESIGN.md                link to the design system and token mapping
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE). The TP-7 icons (`assets/tp7/`, `tp7-glyphs.ts`) are CC BY 4.0 by Anton Stallbörger, and Departure Mono (`app/fonts/`) is SIL OFL 1.1 by Helena Zhang; both keep their own licenses and attribution.

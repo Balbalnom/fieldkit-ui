@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "fieldkit",
-  "homepage": "https://github.com/Balbalnom/fieldkit-ui",
+  "homepage": "https://fieldkit-ui.vercel.app",
   "items": [
     {
       "name": "theme",

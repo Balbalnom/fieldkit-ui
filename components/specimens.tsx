@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { installCommand } from "@/components/install-command";
+import { REGISTRY } from "@/components/install-command";
 
 import { Button } from "@/registry/instrument/ui/button";
 import { Display, DisplayChip, DisplayLine } from "@/registry/instrument/ui/display";
@@ -86,7 +86,9 @@ export function Specimens() {
           <div key={it.name} className="grid gap-element border-b border-hairline py-group md:grid-cols-[200px_minmax(0,1fr)]">
             <div className="grid content-start gap-1">
               <span className="text-[15px]">{it.name}</span>
-              <code className="break-all font-mono text-[11px] font-medium text-ink-muted">{installCommand(it.install)}</code>
+              <code className="font-mono text-[11px] font-medium text-ink-muted">
+                npx shadcn add <span className="whitespace-nowrap">{REGISTRY}/{it.install}</span>
+              </code>
             </div>
             {it.demo}
           </div>
