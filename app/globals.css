@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* Fieldkit tokens. Source of truth: the Fieldkit design system (see DESIGN.md).
+   Light theme = "Aluminum" (after TP-7), dark theme = "Black" (after OP-XY). Toggle dark with class="dark" or data-theme="dark" on <html>. */
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --canvas: #ededeb;
+  --panel: #f7f7f5;
+  --well: #dcdcd9;
+  --ink: #111114;
+  --ink-muted: #5c5c60;
+  --hairline: #b4b4b2;
+  --accent: #ff5a00;
+  --ink-on-accent: #111114;
+  --signal: #e3241b;
+  --screen: #000000;
+  --screen-ink: #ffffff;
+  --screen-dim: #4a4a4a;
+
+  /* shadcn/ui semantic variables, mapped so stock shadcn components pick up the look */
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--panel);
+  --secondary: var(--well);
+  --secondary-foreground: var(--ink);
+  --muted: var(--well);
+  --muted-foreground: var(--ink-muted);
+  --accent-foreground: var(--ink-on-accent);
+  --destructive: var(--signal);
+  --border: var(--hairline);
+  --input: var(--ink);
+  --ring: var(--ink);
+  --radius: 0rem;
+}
+
+.dark,
+[data-theme="dark"] {
+  /* Black: all-black body, grayscale controls, red only for recording (after OP-XY) */
+  --canvas: #050505;
+  --panel: #0e0e0f;
+  --well: #1a1a1c;
+  --ink: #f2f2f2;
+  --ink-muted: #8e8e93;
+  --hairline: #2c2c2e;
+  --accent: #e6e6e6;
+  --ink-on-accent: #0a0a0a;
+  --signal: #ff2d20;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-ink-on-accent: var(--ink-on-accent);
+  --color-signal: var(--signal);
+  --color-screen: var(--screen);
+  --color-screen-ink: var(--screen-ink);
+  --color-screen-dim: var(--screen-dim);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  --font-pixel: var(--font-departure), var(--font-jetbrains), ui-monospace, monospace;
+
+  /* the system's 15 / 22 / 33 / 66 steps, as named spacing so Tailwind's default scale (1 = 4px, 2 = 8px …) still works:
+     gap-element, p-element, gap-group, gap-panel, py-section */
+  --spacing-element: 15px;
+  --spacing-group: 22px;
+  --spacing-panel: 33px;
+  --spacing-section: 66px;
+
+  /* square by default: stock shadcn radii collapse to 0. rounded-key for physical keys, rounded-full for knobs and LEDs */
+  --radius-key: 3px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--ink-on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes iu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes iu-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

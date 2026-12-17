@@ -1,0 +1,732 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fieldkit",
+  "homepage": "https://github.com/Balbalnom/fieldkit-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Fieldkit theme",
+      "description": "Aluminum (light, after TP-7) and Black (dark, after OP-XY) themes, square radii, screen colours and named spacing. Install first.",
+      "cssVars": {
+        "theme": {
+          "color-canvas": "var(--canvas)",
+          "color-panel": "var(--panel)",
+          "color-well": "var(--well)",
+          "color-ink": "var(--ink)",
+          "color-ink-muted": "var(--ink-muted)",
+          "color-hairline": "var(--hairline)",
+          "color-ink-on-accent": "var(--ink-on-accent)",
+          "color-signal": "var(--signal)",
+          "color-screen": "var(--screen)",
+          "color-screen-ink": "var(--screen-ink)",
+          "color-screen-dim": "var(--screen-dim)",
+          "spacing-element": "15px",
+          "spacing-group": "22px",
+          "spacing-panel": "33px",
+          "spacing-section": "66px",
+          "radius-key": "3px",
+          "font-pixel": "var(--font-departure), var(--font-jetbrains), ui-monospace, monospace"
+        },
+        "light": {
+          "canvas": "#ededeb",
+          "panel": "#f7f7f5",
+          "well": "#dcdcd9",
+          "ink": "#111114",
+          "ink-muted": "#5c5c60",
+          "hairline": "#b4b4b2",
+          "accent": "#ff5a00",
+          "ink-on-accent": "#111114",
+          "signal": "#e3241b",
+          "screen": "#000000",
+          "screen-ink": "#ffffff",
+          "screen-dim": "#4a4a4a",
+          "background": "var(--canvas)",
+          "foreground": "var(--ink)",
+          "card": "var(--panel)",
+          "card-foreground": "var(--ink)",
+          "popover": "var(--panel)",
+          "popover-foreground": "var(--ink)",
+          "primary": "var(--ink)",
+          "primary-foreground": "var(--panel)",
+          "secondary": "var(--well)",
+          "secondary-foreground": "var(--ink)",
+          "muted": "var(--well)",
+          "muted-foreground": "var(--ink-muted)",
+          "accent-foreground": "var(--ink-on-accent)",
+          "destructive": "var(--signal)",
+          "border": "var(--hairline)",
+          "input": "var(--ink)",
+          "ring": "var(--ink)",
+          "radius": "0rem"
+        },
+        "dark": {
+          "canvas": "#050505",
+          "panel": "#0e0e0f",
+          "well": "#1a1a1c",
+          "ink": "#f2f2f2",
+          "ink-muted": "#8e8e93",
+          "hairline": "#2c2c2e",
+          "accent": "#e6e6e6",
+          "ink-on-accent": "#0a0a0a",
+          "signal": "#ff2d20"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Square, hairline, lowercase action.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "led",
+      "type": "registry:ui",
+      "title": "LED",
+      "description": "Round status lamp in accent, ink or signal.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/led.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes iu-blink": {
+          "50%": {
+            "opacity": "0.15"
+          }
+        }
+      }
+    },
+    {
+      "name": "key",
+      "type": "registry:ui",
+      "title": "Key",
+      "description": "56px physical key with pixel glyph, number and LED; latches with aria-pressed.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Balbalnom/fieldkit-ui/led"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/key.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "knob",
+      "type": "registry:ui",
+      "title": "Knob",
+      "description": "Rotary encoder: drag, scroll or keys; role=slider.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/knob.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reel",
+      "type": "registry:ui",
+      "title": "Reel",
+      "description": "Large scrub dial driven by angle; turns with playback, holds still under Reduce Motion.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/reel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/use-reduced-motion.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "display",
+      "type": "registry:ui",
+      "title": "Display",
+      "description": "OLED-style screen with pixel lines, chip and level meter.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/display.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "44px square text input and textarea.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, hint and error text around a control; errors lead with a red lamp.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Radix select with an ink-framed list and accent lamp on the chosen item.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "18px square box with a pixel tick.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "18px round radios with an ink dot.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Square hardware slide switch; accent when on.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fader",
+      "type": "registry:ui",
+      "title": "Fader",
+      "description": "Mixer fader on Radix Slider: thin track, accent fill, square cap; horizontal or vertical.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/fader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Ink-framed panel over a dimmed canvas.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes iu-fade": {
+          "from": {
+            "opacity": "0"
+          }
+        }
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Small ink-framed panel anchored to a trigger.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Black screen chip with mono text.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "Ink-framed menu; highlighted rows invert to ink; destructive rows get a red lamp.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Device-screen toasts: black, pixel title, status lamp. Call toast() from anywhere.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@keyframes iu-fade": {
+          "from": {
+            "opacity": "0"
+          }
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Segmented control: ink frame, active segment filled.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nav-bar",
+      "type": "registry:ui",
+      "title": "Nav bar",
+      "description": "66px top bar with a light wordmark; the current link gets an accent lamp.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/nav-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Lowercase trail with muted slashes.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Numbered square keys; current page filled with ink.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Hairline panel with header, meta, content and footer.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Hairline rows, mono headers, tabular numbers.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Square mono tag: default, solid, accent, muted, signal.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Segmented meter on Radix Progress.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "Dashboard number with label, unit and a delta that never relies on colour alone.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Pixel glyph on a small screen, one line, an optional action.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Charts",
+      "description": "BarChart, LineChart and Sparkline in hand-drawn SVG with hidden data tables for screen readers.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Article typography for blog posts: headings, lists, quotes, code on the black screen.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/prose.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "post-list",
+      "type": "registry:ui",
+      "title": "Post list",
+      "description": "Blog index rows: mono date, light title, excerpt, tags.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Balbalnom/fieldkit-ui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/post-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pixel",
+      "type": "registry:ui",
+      "title": "Pixel icon and text",
+      "description": "TP-7 pixel icons (icons, settings, playback) as crisp SVG in currentColor. Icons from the TP-7 UI Kit by Anton Stallb\u00f6rger, CC BY 4.0.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/instrument/ui/pixel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/instrument/lib/tp7-glyphs.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}
