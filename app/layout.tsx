@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { Toaster } from "@/registry/instrument/ui/toast";
 import { TooltipProvider } from "@/registry/instrument/ui/tooltip";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TooltipProvider>
           <SiteNav />
           {children}
+          <SiteFooter />
           <Toaster />
         </TooltipProvider>
       </body>
